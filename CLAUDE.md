@@ -4,7 +4,7 @@
 
 - 純靜態：`index.html`（CSS）＋`data.js`（計算引擎 `window.MSE`，node 可 require）＋`app.js`（畫面）＋`watermark.js`（`TOOL_WATERMARK` 馬克老師浮水印，列印用）＋`manual.html`＋PWA。
 - 本機預覽 port **8931**（`.claude/launch.json` 的 `market-size-estimator`）。visitor-badge `m255525.marketsizeestimator`（手冊 `.manual`）。
-- 尚未上線。上線後在這裡記網址與日期；改版要升 `service-worker.js` 的 `CACHE_NAME` 再 push。
+- **2026-12-02 已上線** <https://m255525.github.io/market-size-estimator/>（`publish.mjs`：建 repo＋push → 開 Pages → 補 master 部署規則 → workflow_dispatch）。程式牆 `REPO_META`、github-dashboard、AI 工具導航已登記。改版後升 `service-worker.js` 的 `CACHE_NAME` 再 push。
 
 ## 規則（`data.js`，改了跑 `node tools/test_engine.mjs`）
 - 由上而下 `calcTD`：起點金額 × 各步驟比例，**依 TAM→SAM→SOM 層級順序套用**（同層依清單順序），起點 0／空白＝沒填。

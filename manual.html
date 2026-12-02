@@ -6,7 +6,7 @@
 <title>市場規模估算・操作手冊</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1B2433;--sub:#5B6779;--bg:#EEF2F7;--paper:#FFFFFF;--line:#D3DBE6;--main:#1F3A5F;--red:#B4322A;--accent:#C2562B}
+:root{--ink:#1A2B2E;--sub:#5E6B66;--bg:#F3EEE2;--paper:#FFFDF7;--line:#D8CFBC;--main:#14454C;--red:#B3362A;--accent:#C8452F}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans TC','Microsoft JhengHei',sans-serif;font-weight:500;font-size:17px;line-height:1.75}
 main{max-width:800px;margin:0 auto;padding:20px 16px 48px}
@@ -28,16 +28,49 @@ ol,ul{padding-left:1.3em}
 
 <section>
 <h2>這是什麼</h2>
-<p>用由上而下與由下而上兩種算法估 TAM／SAM／SOM 並交叉核對，產出 SBIR 與營運計畫書的市場分析段落</p>
+<p>寫 SBIR、營運計畫書、創業貸款或簡報時，「市場有多大」幾乎是必考題。這個工具用兩種方法估算 <b>TAM／SAM／SOM</b>，互相核對，最後自動寫成可以直接貼進計畫書的段落。</p>
+<ul>
+<li><b>TAM 整體市場</b>：所有可能需要這類產品的客戶，每年總共花多少錢。</li>
+<li><b>SAM 可服務市場</b>：扣掉你的地區、通路、規格碰不到的部分。</li>
+<li><b>SOM 可取得市場</b>：考慮競爭和資源，第 3 年預計實際拿到的部分。</li>
+</ul>
 </section>
 
 <section>
-<h2>怎麼用</h2>
+<h2>怎麼用（五個分頁）</h2>
 <ol>
-<li>（範本產生，請改寫）在「主功能」填入資料。</li>
-<li>結果會即時更新。</li>
-<li>可以按「🖨 列印」存成 PDF，每頁有浮水印。</li>
+<li><b>① 市場定義</b>：填產品、目標客戶、地區。選填「財務規劃的第 3 年營收」和「年產能上限」，工具會檢查前後有沒有矛盾。也可以先按範例看填法（範例數字全部虛構）。</li>
+<li><b>② 由上而下</b>：填一個公開的起點金額（產業產值、市場報告、政府統計）和來源，再加幾個篩選步驟。每一步選它屬於 TAM 層、SAM 層還是 SOM 層，計算時會依 TAM→SAM→SOM 的順序套用。</li>
+<li><b>③ 由下而上</b>：把客戶分成幾群，每群填客戶數、每年購買次數、單價，再填可服務比例（→SAM）和第 3 年目標取得率（→SOM）。</li>
+<li><b>④ 交叉核對</b>：兩種算法並排比較，相差 1.3 倍以內綠燈、2 倍以內黃燈、超過紅燈；選擇計畫書要採用哪一個；看三年 SOM 爬坡與計畫書健檢，點「看這裡」跳到要改的地方。</li>
+<li><b>⑤ 帶進計畫書</b>：自動寫好的段落逐段複製，或下載 Word／Markdown、列印存 PDF。</li>
 </ol>
+</section>
+
+<section>
+<h2>帶進 SBIR 計畫書產生器</h2>
+<ul>
+<li>「SBIR・服務需求端市場規模」→ 貼到 SBIR 計畫書產生器的「市場規模評估 → 服務需求端市場規模」。</li>
+<li>「SBIR・產業分析結論」→ 貼到「產業分析結論」，再接上你自己的市場缺口與趨勢論述。</li>
+<li>「三年市場取得目標」→ 可放在「營運分析與財務規劃」的銷售預估前面，讓營收數字有根據。</li>
+<li>段落裡的 <span class="red">【待補資料來源】</span> 表示你還沒填來源，送件前一定要補上。市場數據沒有出處，是最常被扣分的地方。</li>
+</ul>
+</section>
+
+<section>
+<h2>交叉核對差很多怎麼辦</h2>
+<ul>
+<li>先看兩邊的<b>範圍</b>是否一致：一邊含批發、一邊只算零售；一邊全國、一邊只有一個縣市。</li>
+<li>再看<b>單位</b>：每月訂閱卻把每年購買次數填成 1；或起點金額是多年累計。</li>
+<li>由上而下的比例常是「感覺」切的，回頭找依據；由下而上的客戶數常把「可能有需要」和「真的會買」混在一起。</li>
+<li>差距調不掉也沒關係，在計畫書說明原因，並說明為什麼採用其中一個。</li>
+</ul>
+</section>
+
+<section>
+<h2>計畫書健檢的規則</h2>
+<p>健檢分＝100 − 紅燈×15 − 黃燈×5。檢查項目：起點金額有沒有來源與年份（超過 3 年黃燈）、篩選比例與客戶數單價有沒有依據、只用一種算法、兩種算法相差倍數、第 3 年 SOM 占 SAM（超過 10% 黃燈、20% 紅燈）、SAM 幾乎等於 TAM、SOM 超過產能、財務規劃營收超過 SOM、三年爬坡沒有逐年增加。</p>
+<p class="red">這些門檻都是本工具自訂的經驗法則，不是 SBIR 或任何補助計畫的審查標準，也不保證通過審查。</p>
 </section>
 
 <section>
@@ -50,12 +83,12 @@ ol,ul{padding-left:1.3em}
 </section>
 
 <section>
-<h2>🤖 AI 解說</h2>
+<h2>🤖 AI 幫忙（選用）</h2>
 <ul>
-<li>到 ⚙ 常用設定 →「🤖 AI 設定」選 AI 服務（Gemini、OpenAI、Claude、OpenRouter、Grok、DeepSeek 或自訂端點），貼上你自己的 API 金鑰，按「測試連線」。</li>
-<li>金鑰只存在這台瀏覽器，按 AI 按鈕時直接傳給你選的服務，不會經過本站。</li>
+<li>「✨ 潤飾成計畫書口吻」把段落改寫得更正式；「❓ 委員可能會問什麼」列出 6 個可能的追問與準備方向。</li>
+<li>到 ⚙ 常用設定 →「🤖 AI 設定」選 AI 服務（Gemini、OpenAI、Claude、OpenRouter、Grok、DeepSeek 或自訂端點），貼上你自己的 API 金鑰。金鑰只存在這台瀏覽器，按 AI 按鈕時直接傳給你選的服務，不會經過本站。</li>
 <li>沒有金鑰也可以按「📋 複製提示詞」，貼到任何 AI 使用。</li>
-<li>AI 只負責解說，數字一律以工具規則算出來的為準。</li>
+<li>數字一律以本工具算的為準；AI 回覆裡出現估算中沒有的數字，工具會標出來請你查證。內容由 AI 產生，使用前請逐句核對。</li>
 </ul>
 </section>
 
@@ -63,6 +96,9 @@ ol,ul{padding-left:1.3em}
 <h2>使用警語</h2>
 <ul>
 <li>本工具的估算結果取決於你輸入的數字與假設，僅供撰寫計畫書參考；市場數據請註明實際資料來源與查詢日期，送件前自行查證。</li>
+<li>三個範例的數字全部虛構，只示範填法，不可當成真實市場數據引用。</li>
+<li>TAM／SAM／SOM、由上而下／由下而上是通用的市場估算概念，本工具的說明文字與範例為自行撰寫。</li>
+<li>本工具為非官方工具，與經濟部或任何補助計畫主辦單位無隸屬或合作關係；Gemini、OpenAI、Claude 等為各自所有者的商標。</li>
 <li>資料只存在這台裝置的瀏覽器，不會上傳。</li>
 </ul>
 </section>

@@ -11,14 +11,21 @@ for f in (r'C:\Windows\Fonts\msjhbd.ttc', r'C:\Windows\Fonts\msjh.ttc'):
 
 
 def draw(size, pad):
+    # 米色紙＋三層同心圓（TAM／SAM／SOM），內圈貼右下
     s = 4 * size
-    im = Image.new('RGB', (s, s), MAIN)
+    im = Image.new('RGB', (s, s), '#14454C')
     d = ImageDraw.Draw(im)
     x0, x1 = pad * s, (1 - pad) * s
     w = x1 - x0
-    d.rounded_rectangle([x0, x0, x1, x1], radius=w * .18, fill=PAPER)
-    font = ImageFont.truetype(FONT, int(w * .62)) if FONT else ImageFont.load_default()
-    d.text((s / 2, s / 2), GLYPH, fill=INK, font=font, anchor='mm')
+    d.rounded_rectangle([x0, x0, x1, x1], radius=w * .2, fill='#F3EEE2')
+    cx = cy = s / 2
+    R = w * .38
+    lw = max(2, int(w * .035))
+    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill='#BFD8D4', outline='#14454C', width=lw)
+    r2 = R * .62; ox = cx + (R - r2) * .7071; oy = cy + (R - r2) * .7071
+    d.ellipse([ox - r2, oy - r2, ox + r2, oy + r2], fill='#3F8A86', outline='#14454C', width=lw)
+    r3 = R * .26; mx = ox + (r2 - r3) * .7071; my = oy + (r2 - r3) * .7071
+    d.ellipse([mx - r3, my - r3, mx + r3, my + r3], fill='#E0613F', outline='#FFFDF7', width=lw)
     return im.resize((size, size), Image.LANCZOS)
 
 

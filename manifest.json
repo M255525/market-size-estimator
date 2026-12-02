@@ -1,0 +1,16 @@
+{
+  "name": "市場規模估算",
+  "short_name": "市場規模估算",
+  "description": "用由上而下與由下而上兩種算法估 TAM／SAM／SOM 並交叉核對，產出 SBIR 與營運計畫書的市場分析段落",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#EEF2F7",
+  "theme_color": "#1F3A5F",
+  "lang": "zh-TW",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
